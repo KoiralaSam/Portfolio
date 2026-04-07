@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-mist antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(138, 212, 193, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(244, 197, 106, 0.16), transparent 24%),
+    linear-gradient(180deg, #07111d 0%, #0d1117 45%, #0a1320 100%);
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgba(138, 212, 193, 0.35);
+  color: white;
+}
+
+.panel {
+  @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur;
+}
+
+.section-shell {
+  @apply mx-auto max-w-6xl px-6 py-20 sm:px-8;
+}
+
+code,
+.font-mono {
+  font-family: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
+}
