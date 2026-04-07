@@ -11,7 +11,7 @@ const sectionNames: EditableSection[] = [
   "experience",
   "skills",
   "projects",
-  "contact"
+  "contact",
 ];
 
 function buildContentSource(content: PortfolioContent) {
@@ -27,14 +27,20 @@ export default portfolioContent;
 export async function readPortfolioContent(): Promise<PortfolioContent> {
   const file = await fs.readFile(contentFilePath, "utf8");
   const match = file.match(
-    /\/\*__CONTENT_START__\*\/\s*([\s\S]*?)\s*\/\*__CONTENT_END__\*\//
+    /\/\*__CONTENT_START__\*\/\s*([\s\S]*?)\s*\/\*__CONTENT_END__\*\//,
   );
 
   if (!match) {
     throw new Error("Unable to read portfolio content.");
   }
 
-  return JSON.parse(match[1]) as PortfolioContent;
+  const source = match[1].trim().replace(/;$/, "");
+
+  try {
+    return JSON.parse(source) as PortfolioContent;
+  } catch {
+    return Function(`"use strict"; return (${source});`)() as PortfolioContent;
+  }
 }
 
 export async function writePortfolioContent(content: PortfolioContent) {
@@ -43,7 +49,7 @@ export async function writePortfolioContent(content: PortfolioContent) {
 
 export async function updatePortfolioSection(
   section: EditableSection,
-  data: PortfolioContent[EditableSection]
+  data: PortfolioContent[EditableSection],
 ) {
   if (!sectionNames.includes(section)) {
     throw new Error("Invalid content section.");
@@ -52,7 +58,7 @@ export async function updatePortfolioSection(
   const content = await readPortfolioContent();
   const updated = {
     ...content,
-    [section]: data
+    [section]: data,
   };
 
   await writePortfolioContent(updated);
@@ -60,4 +66,3 @@ export async function updatePortfolioSection(
 }
 
 export { contentFilePath };
-

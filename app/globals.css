@@ -2,18 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+:root[data-theme="dark"] {
   color-scheme: dark;
   scroll-behavior: smooth;
-}
-
-body {
-  @apply bg-ink text-mist antialiased;
-  background-image:
+  --page-bg: #0d1117;
+  --page-fg: #dbe7ff;
+  --text-strong: #ffffff;
+  --muted: rgba(219, 231, 255, 0.7);
+  --muted-strong: rgba(219, 231, 255, 0.82);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --surface-faint: rgba(255, 255, 255, 0.04);
+  --surface-soft: rgba(255, 255, 255, 0.07);
+  --accent-soft: rgba(138, 212, 193, 0.4);
+  --accent-fill: #8ad4c1;
+  --gold: #f4c56a;
+  --bg-art:
     radial-gradient(circle at top left, rgba(138, 212, 193, 0.14), transparent 28%),
     radial-gradient(circle at top right, rgba(244, 197, 106, 0.16), transparent 24%),
     linear-gradient(180deg, #07111d 0%, #0d1117 45%, #0a1320 100%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f5f1e8;
+  --page-fg: #1a2431;
+  --text-strong: #101826;
+  --muted: rgba(16, 24, 38, 0.72);
+  --muted-strong: rgba(16, 24, 38, 0.85);
+  --border-soft: rgba(16, 24, 38, 0.12);
+  --border-strong: rgba(16, 24, 38, 0.22);
+  --surface-faint: rgba(255, 255, 255, 0.52);
+  --surface-soft: rgba(255, 255, 255, 0.72);
+  --accent-soft: rgba(25, 118, 88, 0.28);
+  --accent-fill: #197658;
+  --gold: #9a6b11;
+  --bg-art:
+    radial-gradient(circle at top left, rgba(25, 118, 88, 0.08), transparent 30%),
+    radial-gradient(circle at top right, rgba(154, 107, 17, 0.1), transparent 26%),
+    linear-gradient(180deg, #f7f3ec 0%, #f1ece3 45%, #ece6dd 100%);
+}
+
+body {
+  @apply antialiased;
+  background-color: var(--page-bg);
+  color: var(--page-fg);
+  background-image: var(--bg-art);
   font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    background-image 180ms ease;
 }
 
 ::selection {
@@ -22,7 +62,9 @@ body {
 }
 
 .panel {
-  @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur;
+  @apply rounded-3xl backdrop-blur;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-soft);
 }
 
 .section-shell {
@@ -32,4 +74,12 @@ body {
 code,
 .font-mono {
   font-family: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
+}
+
+.hairline {
+  border-color: var(--border-soft);
+}
+
+.surface-faint {
+  background: var(--surface-faint);
 }

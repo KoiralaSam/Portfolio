@@ -131,6 +131,42 @@ export function DashboardClient({ initialContent }: DashboardClientProps) {
     });
   }
 
+  function handleResumeUpload(file: File | null) {
+    if (!file) {
+      return;
+    }
+
+    setToast(null);
+    startUploading(async () => {
+      const formData = new FormData();
+      formData.append("resume", file);
+
+      const response = await fetch("/api/admin/upload-resume", {
+        method: "POST",
+        body: formData
+      });
+
+      const payload = await response.json();
+
+      if (!response.ok || !payload.success) {
+        setToast({
+          type: "error",
+          message: payload.error ?? "Unable to upload resume."
+        });
+        return;
+      }
+
+      setContent((current) => ({
+        ...current,
+        hero: {
+          ...current.hero,
+          resumeFile: payload.file
+        }
+      }));
+      setToast({ type: "success", message: "Resume uploaded successfully." });
+    });
+  }
+
   return (
     <main className="min-h-screen px-6 py-10 sm:px-8">
       <div className="mx-auto max-w-7xl">
@@ -234,6 +270,15 @@ export function DashboardClient({ initialContent }: DashboardClientProps) {
                       />
                     </Field>
                   </div>
+                  <Field label="Resume Button Label">
+                    <input
+                      value={content.hero.resumeLabel}
+                      onChange={(event) =>
+                        setHero({ ...content.hero, resumeLabel: event.target.value })
+                      }
+                      className={textInputClassName()}
+                    />
+                  </Field>
                   <Field label="Photo Upload">
                     <input
                       type="file"
@@ -243,6 +288,17 @@ export function DashboardClient({ initialContent }: DashboardClientProps) {
                     />
                   </Field>
                   <p className="text-xs text-mist/55">{isUploading ? "Uploading photo..." : `Current image: ${content.hero.image}`}</p>
+                  <Field label="Resume Upload">
+                    <input
+                      type="file"
+                      accept="application/pdf"
+                      onChange={(event) => handleResumeUpload(event.target.files?.[0] ?? null)}
+                      className={textInputClassName()}
+                    />
+                  </Field>
+                  <p className="text-xs text-mist/55">
+                    {isUploading ? "Uploading asset..." : `Current resume: ${content.hero.resumeFile}`}
+                  </p>
                 </>
               ) : null}
 
@@ -625,6 +681,7 @@ export function DashboardClient({ initialContent }: DashboardClientProps) {
                   <h3 className="text-3xl font-semibold text-white">{(preview as HeroContent).name}</h3>
                   <p className="text-lg text-mist/80">{(preview as HeroContent).headline}</p>
                   <p className="text-sm leading-7 text-mist/65">{(preview as HeroContent).subheadline}</p>
+                  <p className="text-sm text-accent">{(preview as HeroContent).resumeLabel}</p>
                 </div>
               ) : null}
               {activeTab === "about" ? (

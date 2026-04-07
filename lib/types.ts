@@ -4,6 +4,8 @@ export type HeroContent = {
   subheadline: string;
   ctaPrimaryLabel: string;
   ctaSecondaryLabel: string;
+  resumeLabel: string;
+  resumeFile: string;
   image: string;
 };
 
@@ -19,6 +21,12 @@ export type ExperienceItem = {
 export type SkillGroup = {
   category: string;
   items: string[];
+};
+
+export type SkillPresentation = {
+  title: string;
+  color?: string;
+  path?: string;
 };
 
 export type ProjectItem = {
@@ -72,4 +80,3 @@ export type EditableSection =
   | "skills"
   | "projects"
   | "contact";
-
