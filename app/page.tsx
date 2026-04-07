@@ -10,7 +10,7 @@ const socials = [
   { key: "github", label: "GH" },
   { key: "facebook", label: "FB" },
   { key: "instagram", label: "IG" },
-  { key: "discord", label: "DC" }
+  { key: "discord", label: "DC" },
 ] as const;
 
 function SkillIcon({ skill }: { skill: string }) {
@@ -31,12 +31,18 @@ function SkillIcon({ skill }: { skill: string }) {
 
   const fallbackPaths: Record<string, string> = {
     SQL: "M4 6.5C4 4.57 7.58 3 12 3s8 1.57 8 3.5S16.42 10 12 10 4 8.43 4 6.5Zm0 5C4 13.43 7.58 15 12 15s8-1.57 8-3.5V17.5C20 19.43 16.42 21 12 21s-8-1.57-8-3.5V11.5Zm2 0v6c.55.56 2.55 1.5 6 1.5s5.45-.94 6-1.5v-6c-1.7 1.03-4.11 1.5-6 1.5s-4.3-.47-6-1.5Z",
-    Heroku: "M7 3h10l4 4v14H3V3h4Zm1.5 4V5H6v2h2.5Zm3 0V5H9v2h2.5Zm4.5 0V5H13v2H16Zm-7.2 4.6L7 15.8h2.3l1.1-2.4 1.1 2.4H14l-1.8-4.2L14 8h-2.3l-1.1 2.4L9.5 8H7.2l1.8 3.6Z",
-    "RESTful Web Services": "M4 12a8 8 0 0 1 8-8v3l4-4-4-4v3C5.93-2 1 2.93 1 9h3Zm19 3h-3a8 8 0 0 1-8 8v-3l-4 4 4 4v-3c6.07 0 11-4.93 11-11Z",
-    "Full-Stack Development": "M3 5h8v6H3V5Zm10 0h8v6h-8V5ZM3 13h8v6H3v-6Zm12 1h2v2h-2v2h-2v-2h-2v-2h2v-2h2v2Z",
-    "API Design and Optimization": "M6 7h7V5H6a4 4 0 0 0 0 8h2v-2H6a2 2 0 1 1 0-4Zm12 4h-7v2h7a4 4 0 1 0 0-8h-2v2h2a2 2 0 1 1 0 4Zm-9-1h6v4H9v-4Z",
-    "Problem Solving": "M12 2a7 7 0 0 1 4 12.74V17a2 2 0 0 1-2 2h-1v3h-2v-3h-1a2 2 0 0 1-2-2v-2.26A7 7 0 0 1 12 2Zm-1 16h2v-1h-2v1Zm1-14a5 5 0 0 0-3 9l.5.38V15h5v-1.62l.5-.38A5 5 0 0 0 12 4Z",
-    "Technical Mentoring": "M12 3 2 8l10 5 8-4v6h2V8L12 3Zm-6 8.5V16c0 2.21 2.69 4 6 4s6-1.79 6-4v-4.5l-6 3-6-3Z"
+    Heroku:
+      "M7 3h10l4 4v14H3V3h4Zm1.5 4V5H6v2h2.5Zm3 0V5H9v2h2.5Zm4.5 0V5H13v2H16Zm-7.2 4.6L7 15.8h2.3l1.1-2.4 1.1 2.4H14l-1.8-4.2L14 8h-2.3l-1.1 2.4L9.5 8H7.2l1.8 3.6Z",
+    "RESTful Web Services":
+      "M4 12a8 8 0 0 1 8-8v3l4-4-4-4v3C5.93-2 1 2.93 1 9h3Zm19 3h-3a8 8 0 0 1-8 8v-3l-4 4 4 4v-3c6.07 0 11-4.93 11-11Z",
+    "Full-Stack Development":
+      "M3 5h8v6H3V5Zm10 0h8v6h-8V5ZM3 13h8v6H3v-6Zm12 1h2v2h-2v2h-2v-2h-2v-2h2v-2h2v2Z",
+    "API Design and Optimization":
+      "M6 7h7V5H6a4 4 0 0 0 0 8h2v-2H6a2 2 0 1 1 0-4Zm12 4h-7v2h7a4 4 0 1 0 0-8h-2v2h2a2 2 0 1 1 0 4Zm-9-1h6v4H9v-4Z",
+    "Problem Solving":
+      "M12 2a7 7 0 0 1 4 12.74V17a2 2 0 0 1-2 2h-1v3h-2v-3h-1a2 2 0 0 1-2-2v-2.26A7 7 0 0 1 12 2Zm-1 16h2v-1h-2v1Zm1-14a5 5 0 0 0-3 9l.5.38V15h5v-1.62l.5-.38A5 5 0 0 0 12 4Z",
+    "Technical Mentoring":
+      "M12 3 2 8l10 5 8-4v6h2V8L12 3Zm-6 8.5V16c0 2.21 2.69 4 6 4s6-1.79 6-4v-4.5l-6 3-6-3Z",
   };
 
   return (
@@ -77,23 +83,9 @@ export default async function HomePage() {
             <a
               href={content.hero.resumeFile}
               download
-              className="hidden items-center gap-2 rounded-full border hairline bg-[color:var(--surface-faint)] px-4 py-2 text-sm font-medium text-[color:var(--muted-strong)] transition hover:border-[color:var(--accent-soft)] hover:text-[color:var(--text-strong)] sm:inline-flex"
+              className="hidden rounded-full border hairline bg-[color:var(--surface-faint)] px-4 py-2 text-sm font-medium text-[color:var(--muted-strong)] transition hover:border-[color:var(--accent-soft)] hover:text-[color:var(--text-strong)] sm:inline-flex"
             >
               {content.hero.resumeLabel}
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 3v11" />
-                <path d="m7 11 5 5 5-5" />
-                <path d="M5 20h14" />
-              </svg>
             </a>
             <ThemeToggle />
           </div>
@@ -111,7 +103,10 @@ export default async function HomePage() {
             </p>
             <h1
               className="max-w-3xl text-5xl font-semibold leading-tight text-[color:var(--text-strong)] sm:text-6xl"
-              style={{ fontFamily: '"Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif' }}
+              style={{
+                fontFamily:
+                  '"Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif',
+              }}
             >
               {content.hero.name}
             </h1>
@@ -180,7 +175,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="about" className="section-shell grid gap-10 border-t hairline lg:grid-cols-[1.05fr_0.95fr]">
+      <section
+        id="about"
+        className="section-shell grid gap-10 border-t hairline lg:grid-cols-[1.05fr_0.95fr]"
+      >
         <div className="pt-8">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--accent-fill)]">
             About
@@ -194,21 +192,31 @@ export default async function HomePage() {
             Education
           </p>
           {content.education.map((item) => (
-            <div key={item.school} className="mt-6 space-y-4 border-l hairline pl-5">
+            <div
+              key={item.school}
+              className="mt-6 space-y-4 border-l hairline pl-5"
+            >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-2xl font-semibold text-[color:var(--text-strong)]">
                     {item.school}
                   </h2>
-                  <p className="mt-1 text-[color:var(--muted)]">{item.degree}</p>
+                  <p className="mt-1 text-[color:var(--muted)]">
+                    {item.degree}
+                  </p>
                 </div>
                 <p className="font-mono text-xs uppercase tracking-[0.28em] text-[color:var(--gold)]">
                   {item.startDate} to {item.endDate}
                 </p>
               </div>
-              <p className="text-sm text-[color:var(--muted)]">{item.location}</p>
+              <p className="text-sm text-[color:var(--muted)]">
+                {item.location}
+              </p>
               {item.details.map((detail) => (
-                <p key={detail} className="text-sm leading-7 text-[color:var(--muted-strong)]">
+                <p
+                  key={detail}
+                  className="text-sm leading-7 text-[color:var(--muted-strong)]"
+                >
                   {detail}
                 </p>
               ))}
@@ -236,8 +244,12 @@ export default async function HomePage() {
                 <h3 className="text-2xl font-semibold text-[color:var(--text-strong)]">
                   {item.role}
                 </h3>
-                <p className="text-lg text-[color:var(--muted-strong)]">{item.company}</p>
-                <p className="text-sm text-[color:var(--muted)]">{item.location}</p>
+                <p className="text-lg text-[color:var(--muted-strong)]">
+                  {item.company}
+                </p>
+                <p className="text-sm text-[color:var(--muted)]">
+                  {item.location}
+                </p>
                 <p className="font-mono text-xs uppercase tracking-[0.28em] text-[color:var(--gold)]">
                   {item.startDate} to {item.endDate}
                 </p>
@@ -260,7 +272,7 @@ export default async function HomePage() {
             Skills
           </p>
           <h2 className="mt-3 text-3xl font-semibold text-[color:var(--text-strong)]">
-            Tools and technologies I actually use.
+            Tools and technologies I use.
           </h2>
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
